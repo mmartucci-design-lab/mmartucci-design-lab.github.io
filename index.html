@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoring and enrichment</title>
+<meta name="claude:search" content="A draft home page for a private tutoring and enrichment business, with placeholders for the name and contact details. It lists services and links to Code Lab, a set of beginner coding activities for children.">
+<style>
+/* Change the colors here */
+:root{--bg:#fbfcff;--card:#fff;--ink:#17233f;--soft:#546284;--line:#d6def2;--accent:#2f5fe0;--on:#fff;--sun:#ffd54a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1426;--card:#18213a;--ink:#eef2ff;--soft:#a9b4d4;--line:#2d3a5e;--accent:#85a6ff;--on:#0e1426;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--card:#18213a;--ink:#eef2ff;--soft:#a9b4d4;--line:#2d3a5e;--accent:#85a6ff;--on:#0e1426;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;font-weight:700}
+nav{display:flex;gap:18px}
+a{color:var(--accent)}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:56px 0 12px;max-width:18ch}
+h1 span{background:linear-gradient(transparent 68%,var(--sun) 68%)}
+h2{margin:56px 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--on);text-decoration:none;font-weight:700;border-radius:10px;padding:10px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px}
+p{max-width:60ch}
+footer{margin-top:56px;border-top:2px solid var(--line);padding:18px 0 30px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>[Your Business Name]</div>
+  <nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Learning that kids <span>want to come back to</span></h1>
+  <p>Private tutoring and enrichment activities for elementary students in [your area].</p>
+  <a class="btn" href="#contact">Ask about tutoring</a>
+
+  <h2 id="services">What we offer</h2>
+  <div class="cards">
+    <div class="card"><h3>Private tutoring</h3><p>One-on-one help in [subjects], planned around what your child needs.</p></div>
+    <div class="card"><h3>Enrichment activities</h3><p>[Small groups, clubs or camps you plan to run.]</p></div>
+    <div class="card"><h3>Code Lab</h3><p>Eight beginner coding activities, from first variables to a mini website.</p><a class="btn" href="code-lab.html">Try Code Lab</a></div>
+  </div>
+
+  <h2 id="about">About me</h2>
+  <p>[Your name, your teaching experience, and why you love working with children.]</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Parents and guardians, email me at <b>[your business email]</b> with your child's grade and what you'd like help with.</p>
+</main>
+<footer>© [Year] [Your Business Name]</footer>
+</div>
+</body>
+</html>

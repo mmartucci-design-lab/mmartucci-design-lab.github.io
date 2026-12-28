@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Lab</title>
+<meta name="claude:search" content="Eight beginner coding activities for elementary students. Kids edit code on the left and watch a preview change on the right, from variables and math to if statements, loops, buttons and their own mini website. Each has three star missions.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: header, missions strip, then code | preview (stacked on phones) */
+:root{--bg:#eef4ff;--card:#fff;--ink:#17233f;--soft:#546284;--line:#cbd7f0;--accent:#2f5fe0;--code:#16213d;--codeink:#e8eeff;--slot:#ffd54a;--good:#127a48;
+--head:"Fredoka",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1426;--card:#18213a;--ink:#eef2ff;--soft:#a9b4d4;--line:#2d3a5e;--accent:#85a6ff;--code:#080d1c;--good:#5fd79b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--card:#18213a;--ink:#eef2ff;--soft:#a9b4d4;--line:#2d3a5e;--accent:#85a6ff;--code:#080d1c;--good:#5fd79b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--head);padding:16px}
+main{max-width:1100px;margin:auto;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:1.8rem;color:var(--accent)}
+h2{margin:0;font-size:1.05rem}
+p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.missions{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.missions li{flex:1 1 220px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.missions li.done{border-color:var(--good);color:var(--good);font-weight:600}
+
+
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:2px solid var(--line)}
+button{font:600 .95rem var(--head);background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.code{background:var(--code);color:var(--codeink);font:500 15px/1.6 var(--mono);padding:12px}
+.line{display:flex;flex-wrap:wrap;align-items:center;white-space:pre;margin-bottom:6px}
+.note{color:#8fd6a5;margin:8px 0 4px}
+.kw{color:#ff9ec4}.vn{color:#9fd0ff}
+.code input{font:700 15px var(--mono);background:var(--slot);color:#17233f;border:2px solid var(--slot);border-radius:6px;padding:2px 6px;max-width:100%}
+.code input:focus-visible,button:focus-visible{outline:3px solid #ff7ab0;outline-offset:2px}
+.code input.bad{border-color:#ff5d5d;background:#ffd9d9}
+#hint{min-height:1.5em;padding:8px 12px;margin:0}
+.page{padding:24px 16px;text-align:center;min-height:420px;color:#17233f;overflow-wrap:anywhere}
+.page [data-v]{margin:8px 0}
+.page .glow{outline:3px dashed #e0338a;outline-offset:3px}
+#pEmoji{font-size:80px;line-height:1.2}
+#pFact{background:#fff;border-radius:12px;padding:12px;max-width:34ch;margin:16px auto}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;border-radius:999px;padding:3px 12px}
+nav a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.turn{display:flex;justify-content:space-between;gap:8px}
+.turn a{color:var(--accent);font-weight:600}
+.code select{font:700 15px var(--mono);background:var(--slot);color:#17233f;border:2px solid var(--slot);border-radius:6px;padding:2px}
+.code select:focus-visible,a:focus-visible{outline:3px solid #ff7ab0;outline-offset:2px}
+.line{margin-bottom:6px;row-gap:4px}
+.page{transition:background-color .3s}
+.page h3{margin:8px 0;font-size:28px}
+.big{font-size:80px;line-height:1.2}
+.box{background:#fff;color:#17233f;border-radius:12px;padding:10px 14px;max-width:34ch;margin:12px auto}
+.cake{width:200px;margin:8px auto}
+.top{font-size:48px;line-height:1;position:relative;z-index:1;margin-bottom:-14px}
+.frost{height:90px;border-radius:100px 100px 30px 30px;position:relative;overflow:hidden}
+.frost i{position:absolute;width:5px;height:13px;border-radius:3px}
+.base{height:90px;margin:0 22px;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);background-image:repeating-linear-gradient(90deg,#0000 0 14px,#0002 14px 18px)}
+.coins{font-size:22px;letter-spacing:2px}
+.sky{display:flex;flex-direction:column;justify-content:center}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;font-size:24px;line-height:1}
+.page button{font-size:1.2rem;background:#2f5fe0;color:#fff;margin:10px}
+.hero{font-size:90px;display:inline-block;transition:transform .5s}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html" style="color:var(--accent);font-weight:600">← Home</a>
+<nav id="nav" aria-label="Activities"></nav>
+<header><h1 id="h1">Code Lab</h1><p id="intro"></p></header>
+<ul class="missions" id="missions" aria-live="polite"></ul>
+<div class="lab">
+  <section class="panel">
+    <div class="bar"><h2>Your code</h2><button id="reset" type="button">Start over</button></div>
+    <div class="code" id="code"></div>
+    <p id="hint" role="status"></p>
+  </section>
+  <section class="panel">
+    <div class="bar"><h2>Your webpage</h2></div>
+    <div class="page" id="page"></div>
+  </section>
+</div>
+<div class="turn"><a id="prev">← Back</a><a id="next">Next activity →</a></div>
+</main>
+<script>
+// Each activity: fields (the editable slots), code (lines; {name} marks a slot), html (preview), draw, missions.
+const T = v => ({type:"text", v});
+const C = v => ({type:"color", v});
+const N = (v, min, max, step=1) => ({type:"num", v, min, max, step});
+const S = (v, opts) => ({type:"pick", v, opts});
+const $ = id => document.getElementById(id);
+const say = (id, text) => { $(id).textContent = text; };
+const changed = (v, d, k) => String(v[k]).trim().toLowerCase() !== String(d[k]).toLowerCase() && String(v[k]).trim() !== "";
+const ACTIONS = ["changeColor()", "grow()", "spin()", "addBalloon()", "sayMessage()"];
+const PARTS = ["picture", "words", "list", "button"];
+
+const LABS = [
+{ name:"My Pet Page", intro:"Change the words and numbers in the yellow boxes. Watch your webpage change.",
+  tip:'Words go inside "quotes". Numbers don\'t need them.',
+  fields:{title:T("My Amazing Pet"), petName:T("Biscuit"), petPicture:T("🐶"), funFact:T("My pet can spin in a circle."),
+    backgroundColor:C("lightblue"), titleColor:C("purple"), titleSize:N("32",10,80)},
+  code:["// The words on your page", 'let title = "{title}";', 'let petName = "{petName}";', 'let petPicture = "{petPicture}";', 'let funFact = "{funFact}";',
+    "// The colors (try pink, gold, or lightgreen)", 'let backgroundColor = "{backgroundColor}";', 'let titleColor = "{titleColor}";',
+    "// The size of the title (10 to 80)", "let titleSize = {titleSize};"],
+  html:'<h3 id="a"></h3><div class="big" id="b"></div><p id="c"></p><p class="box" id="d"></p>',
+  draw(v, page){ say("a",v.title); say("b",v.petPicture); say("c",`Meet ${v.petName}!`); say("d",v.funFact);
+    page.style.background = v.backgroundColor; $("a").style.color = v.titleColor; $("a").style.fontSize = v.titleSize+"px"; },
+  missions:[["Give the pet a new name",(v,d)=>changed(v,d,"petName")], ["Pick a new background color",(v,d)=>changed(v,d,"backgroundColor")], ["Make the title size bigger than 40",v=>v.titleSize>40]]
+},
+{ name:"Design a Cupcake", intro:"You are the baker! Use variables to decorate your cupcake.",
+  tip:"A variable is a labeled box that holds a value.",
+  fields:{cupcakeName:T("Berry Blast"), cakeColor:C("tan"), frostingColor:C("pink"), sprinkles:N("8",0,80), topper:T("🍒")},
+  code:['let cupcakeName = "{cupcakeName}";', "// Colors", 'let cakeColor = "{cakeColor}";', 'let frostingColor = "{frostingColor}";', "// Decorations (0 to 80 sprinkles)", "let sprinkles = {sprinkles};", 'let topper = "{topper}";'],
+  html:'<h3 id="a"></h3><div class="cake"><div class="top" id="t"></div><div class="frost" id="f"></div><div class="base" id="b"></div></div>',
+  draw(v){ say("a",v.cupcakeName); say("t",v.topper); $("f").style.background=v.frostingColor; $("b").style.backgroundColor=v.cakeColor;
+    const colors=["#e0338a","#2f5fe0","#ffd000","#18a558","#fff"];
+    $("f").replaceChildren(...Array.from({length:Math.floor(v.sprinkles)},(_,i)=>{const e=document.createElement("i");
+      e.style.cssText=`left:${12+(i*37)%76}%;top:${18+(i*53)%68}%;background:${colors[i%5]};transform:rotate(${i*47}deg)`; return e;})); },
+  missions:[["Try a new frosting color",(v,d)=>changed(v,d,"frostingColor")], ["Add 30 or more sprinkles",v=>v.sprinkles>=30], ["Put something new on top",(v,d)=>changed(v,d,"topper")]]
+},
+{ name:"Lemonade Stand", intro:"Computers are great at math. Set your price and see how much money you make.",
+  tip:"* means multiply and - means subtract.",
+  fields:{price:N("1",0,10,.25), cupsSold:N("8",0,100), supplies:N("5",0,100,.25)},
+  code:["// Price of one cup, in dollars", "let price = {price};", "let cupsSold = {cupsSold};", "// What you paid for lemons and sugar", "let supplies = {supplies};", "// The computer does the math", "let money = price * cupsSold;", "let profit = money - supplies;"],
+  html:'<h3>Lemonade Stand 🍋</h3><p class="box" id="a"></p><p class="coins" id="c"></p><p class="box" id="b"></p>',
+  draw(v, page){ const m=v.price*v.cupsSold, p=m-v.supplies; page.style.background="#fff3a8";
+    say("a",`${v.cupsSold} cups × $${v.price.toFixed(2)} = $${m.toFixed(2)}`);
+    say("c","🥤".repeat(Math.min(Math.floor(v.cupsSold),100)));
+    say("b", p>0?`You made a profit of $${p.toFixed(2)}! 🎉`:p<0?`You lost $${(-p).toFixed(2)}. Try again!`:"You broke even: $0.00."); },
+  missions:[["Change the price of a cup",(v,d)=>v.price!==+d.price], ["Earn $20 or more in money",v=>v.price*v.cupsSold>=20], ["Challenge: make a profit of exactly $10",v=>Math.abs(v.price*v.cupsSold-v.supplies-10)<.001]]
+},
+{ name:"Day or Night", intro:"An if statement lets the computer choose. Flip isNight and see what happens.",
+  tip:"If isNight is true, the first part runs. If it is false, the else part runs.",
+  fields:{isNight:S("false",["false","true"]), nightColor:C("midnightblue"), nightPicture:T("🌙"), dayColor:C("skyblue"), dayPicture:T("☀️")},
+  code:["let isNight = {isNight};", "if (isNight) {", '  sky = "{nightColor}";', '  picture = "{nightPicture}";', "} else {", '  sky = "{dayColor}";', '  picture = "{dayPicture}";', "}"],
+  html:'<div class="big" id="a"></div><p class="box" id="b"></p><div class="big">🏡🌳</div>',
+  draw(v, page){ const n=v.isNight==="true"; page.style.background=n?v.nightColor:v.dayColor; say("a",n?v.nightPicture:v.dayPicture); say("b",n?"Good night! 😴":"Good morning! 👋"); },
+  missions:[["Make it night time",v=>v.isNight==="true"], ["Change the color of the night sky",(v,d)=>changed(v,d,"nightColor")], ["Put a new picture in the day sky",(v,d)=>changed(v,d,"dayPicture")]]
+},
+{ name:"Grow a Plant", intro:"Guess first: will your plant bloom? Then change the numbers and signs to check.",
+  tip:"> means more than, < means less than, >= means at least, == means exactly equal. && means AND.",
+  fields:{water:N("2",0,10), sun:N("6",0,12), sign:S(">",[">","<",">=","=="]), needed:N("4",0,10)},
+  code:["let cupsOfWater = {water};", "let hoursOfSun = {sun};", "if (cupsOfWater {sign} {needed} && hoursOfSun >= 4) {", "  plant.bloom();", "} else {", "  plant.droop();", "}"],
+  html:'<div class="big" id="a"></div><h3 id="b"></h3><p class="box" id="c"></p><p class="box" id="d"></p>',
+  draw(v, page){ const t=bloom(v), water={">":v.water>v.needed,"<":v.water<v.needed,">=":v.water>=v.needed,"==":v.water===v.needed}[v.sign];
+    page.style.background="#e4f7df"; say("a",t?"🌻":"🥀"); say("b",t?"Your plant bloomed!":"Your plant is drooping.");
+    say("c",`Is ${v.water} ${v.sign} ${v.needed}? ${water?"Yes, true":"No, false"}`); say("d",`Is ${v.sun} >= 4? ${v.sun>=4?"Yes, true":"No, false"}`); },
+  missions:[["Make your plant bloom",v=>bloom(v)], ["Make it bloom using the == sign",v=>v.sign==="=="&&bloom(v)], ["Make it droop because of too little sun",v=>v.sun<4]]
+},
+{ name:"Star Painter", intro:"A loop repeats code so you don't have to. Tell it how many stars to draw.",
+  tip:"i++ means add 1 each time around. The loop stops when i reaches your number.",
+  fields:{count:N("5",0,200), shape:S("★",["★","✦","●","♥"]), starColor:C("gold"), gap:N("10",0,40), skyColor:C("navy")},
+  code:['let skyColor = "{skyColor}";', 'let starColor = "{starColor}";', 'let shape = "{shape}";', "// Repeat!", "for (let i = 0; i < {count}; i++) {", "  draw(shape);", "  moveOver({gap});", "}"],
+  html:'<p class="box" id="a"></p><div class="stars" id="s"></div>',
+  draw(v, page){ page.style.background=v.skyColor; const n=Math.floor(v.count); say("a",`The loop ran ${n} times.`);
+    $("s").style.gap=v.gap+"px"; $("s").style.color=v.starColor;
+    $("s").replaceChildren(...Array.from({length:n},()=>{const e=document.createElement("span");e.textContent=v.shape;return e;})); },
+  missions:[["Draw 25 or more shapes",v=>v.count>=25], ["Change the shape and its color",(v,d)=>v.shape!==d.shape&&changed(v,d,"starColor")], ["Challenge: draw exactly 100",v=>Math.floor(v.count)===100]]
+},
+{ name:"Magic Button", intro:"Choose what happens when someone clicks your button. Then click it!",
+  tip:"A function is a set of steps with a name. An event, like a click, tells it to run.",
+  fields:{buttonText:T("Click me!"), magicColor:C("plum"), message:T("Ta-da!"), first:S("grow()",ACTIONS), second:S("spin()",ACTIONS)},
+  code:['button.text = "{buttonText}";', 'let magicColor = "{magicColor}";', 'let message = "{message}";', "// Runs on every click", "button.onClick = function () {", "  {first};", "  {second};", "};"],
+  html:'<div><span class="hero" id="h">🦄</span></div><button type="button" id="go"></button><p class="box" id="m">Waiting for a click…</p><div class="big" id="z"></div>',
+  draw(v, page, run){ page.style.background="#fdf6ff"; say("go",v.buttonText); run.clicks=0; let size=1, turn=0;
+    $("h").style.transform=""; say("m","Waiting for a click…"); say("z","");
+    $("go").onclick=()=>{ run.clicks++; let said=false;
+      for (const a of [v.first,v.second]){
+        if(a==="changeColor()") page.style.background=v.magicColor;
+        if(a==="grow()") size=size>=2?1:size+.25;
+        if(a==="spin()") turn+=360;
+        if(a==="addBalloon()" && $("z").textContent.length<20) $("z").textContent+="🎈";
+        if(a==="sayMessage()"){ say("m",v.message); said=true; run.said=true; }
+      }
+      if(!said) say("m",`Clicks: ${run.clicks}`);
+      $("h").style.transform=`scale(${size}) rotate(${turn}deg)`; update(); }; },
+  missions:[["Click your button",(v,d,r)=>r.clicks>0], ["Pick two new actions and click",(v,d,r)=>r.clicks>0&&v.first!==v.second&&v.first!==d.first&&v.second!==d.second], ["Make your button say your own message",(v,d,r)=>r.said&&changed(v,d,"message")]]
+},
+{ name:"My Own Website", intro:"Put it all together. Build a page about anything you love, then show it to a friend.",
+  tip:"The computer runs lines from top to bottom. Change the show() lines to move things around.",
+  fields:{title:T("All About Me"), picture:T("🚀"), about:T("I love space and drawing."), item1:T("Pizza"), item2:T("Soccer"), item3:T("Books"), showList:S("true",["true","false"]),
+    color:C("lavender"), coolFact:T("Octopuses have three hearts."), top:S("picture",PARTS), upper:S("words",PARTS), lower:S("list",PARTS), bottom:S("button",PARTS)},
+  code:['let title = "{title}";', 'let picture = "{picture}";', 'let words = "{about}";', 'let favorites = ["{item1}",', '  "{item2}",', '  "{item3}"];', "let showList = {showList};", 'let color = "{color}";', 'let coolFact = "{coolFact}";',
+    "// Put your page in order", "show({top});", "show({upper});", "show({lower});", "show({bottom});"],
+  html:'<h3 id="t"></h3><div id="w"></div>',
+  draw(v, page, run){ page.style.background=v.color; say("t",v.title); run.clicks=0;
+    const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;};
+    $("w").replaceChildren(...[v.top,v.upper,v.lower,v.bottom].map(p=>{
+      if(p==="picture") return el("div","big",v.picture);
+      if(p==="words") return el("p","box",v.about);
+      if(p==="list") return v.showList==="true"?el("p","box",[v.item1,v.item2,v.item3].map(x=>"⭐ "+x).join("   ")):el("div","","");
+      const d=el("div","",""), b=el("button","","Tell me a cool fact"), out=el("p","box","💡"); b.type="button";
+      b.onclick=()=>{out.textContent=v.coolFact; run.clicks++; update();}; d.append(b,out); return d; })); },
+  missions:[["Make the title and words your own",(v,d)=>changed(v,d,"title")&&changed(v,d,"about")], ["Change the order of your page",(v,d)=>["top","upper","lower","bottom"].some(k=>v[k]!==d[k])], ["Write a new cool fact and click the button",(v,d,r)=>r.clicks>0&&changed(v,d,"coolFact")&&[v.top,v.upper,v.lower,v.bottom].includes("button")]]
+}];
+function bloom(v){ return ({">":v.water>v.needed,"<":v.water<v.needed,">=":v.water>=v.needed,"==":v.water===v.needed}[v.sign]) && v.sun>=4; }
+
+const saved = {};
+let at = 0, lab, state, run;
+const defaults = l => Object.fromEntries(Object.entries(l.fields).map(([k,f])=>[k,f.v]));
+const key = i => "codelab-activity-" + (i+1);
+function load(i){
+  if (!saved[i]) { try { saved[i] = JSON.parse(localStorage.getItem(key(i))); } catch {} }
+  const out = defaults(LABS[i]);
+  const old = saved[i]?.secret;
+  if (old && old !== "Thanks for visiting!" && saved[i].coolFact === undefined) saved[i].coolFact = old;
+  for (const [k,f] of Object.entries(LABS[i].fields)){
+    const s = saved[i]?.[k];
+    if (typeof s === "string" && (f.type !== "pick" || f.opts.includes(s))) out[k] = s;
+  }
+  return out;
+}
+function save(){ saved[at] = state; try { localStorage.setItem(key(at), JSON.stringify(state)); } catch {} }
+
+// Turns what was typed into safe values, using the starting value when something doesn't work.
+function values(){
+  const v = {}; let hint = lab.tip;
+  for (const [k,f] of Object.entries(lab.fields)){
+    let x = state[k], bad = false;
+    if (f.type === "num"){
+      const n = Number(x); bad = x.trim() === "" || !(n >= f.min && n <= f.max);
+      if (bad) hint = `Type a number from ${f.min} to ${f.max}.`;
+      x = bad ? Number(f.v) : n;
+    } else if (f.type === "color"){
+      bad = !CSS.supports("color", x.trim());
+      if (bad) hint = `The computer doesn't know the color "${x}" yet. Check the spelling, or try red or yellow.`;
+      x = bad ? f.v : x.trim();
+    }
+    $(k).classList.toggle("bad", bad); v[k] = x;
+  }
+  $("hint").textContent = (hint === lab.tip ? "Tip: " : "") + hint;
+  return v;
+}
+let last;
+function redraw(){ last = values(); lab.draw(last, $("page"), run); update(); }
+function update(){
+  const d = defaults(lab);
+  lab.missions.forEach(([text,test],i)=>{
+    const li = $("missions").children[i], ok = !!test(last,d,run);
+    li.classList.toggle("done", ok); li.textContent = (ok ? "★ " : "☆ ") + text;
+  });
+}
+function size(input, f){
+  input.style.width = f.type === "num" ? "7ch" : Math.min(Math.max(input.value.length + 3, 6), 30) + "ch";
+}
+function slot(name){
+  const f = lab.fields[name], input = document.createElement(f.type === "pick" ? "select" : "input");
+  input.id = name; input.setAttribute("aria-label", name);
+  if (f.type === "pick") input.append(...f.opts.map(o => new Option(o, o)));
+  else { input.autocomplete = "off"; input.spellcheck = false; }
+  if (f.type === "num") { input.type = "number"; input.min = f.min; input.max = f.max; input.step = f.step; }
+  input.value = state[name];
+  if (f.type !== "pick") size(input, f);
+  input.addEventListener("input", () => { state[name] = input.value; if (f.type !== "pick") size(input, f); save(); redraw(); });
+  return input;
+}
+function words(text){
+  const span = document.createElement("span");
+  text.split(/\b(let|if|else|for|function)\b/).forEach((part,i)=>{
+    if (i % 2) { const k = document.createElement("span"); k.className = "kw"; k.textContent = part; span.append(k); }
+    else span.append(part);
+  });
+  return span;
+}
+function show(){
+  const m = location.hash.match(/^#activity-([1-8])$/);
+  at = m ? m[1]-1 : 0; lab = LABS[at]; state = load(at); run = {};
+  say("h1", `Activity ${at+1}: ${lab.name}`); say("intro", lab.intro);
+  $("code").replaceChildren(...lab.code.map(line=>{
+    const row = document.createElement("div");
+    if (line.startsWith("//")) { row.className = "note"; row.textContent = line; return row; }
+    row.className = "line";
+    line.split(/\{(\w+)\}/).forEach((part,i)=>row.append(i % 2 ? slot(part) : words(part)));
+    return row;
+  }));
+  $("missions").replaceChildren(...lab.missions.map(()=>document.createElement("li")));
+  $("page").className = "page"; $("page").style.background = ""; $("page").innerHTML = lab.html;
+  [...$("nav").children].forEach((a,i)=> i === at ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  $("prev").style.visibility = at ? "visible" : "hidden"; $("prev").href = "#activity-" + at;
+  $("next").style.visibility = at < 7 ? "visible" : "hidden"; $("next").href = "#activity-" + (at+2);
+  redraw();
+}
+$("nav").append(...LABS.map((l,i)=>{ const a = document.createElement("a"); a.href = "#activity-"+(i+1); a.textContent = `${i+1}. ${l.name}`; return a; }));
+$("reset").addEventListener("click", () => { saved[at] = defaults(lab); state = saved[at]; save(); show(); });
+addEventListener("hashchange", () => { show(); scrollTo(0,0); });
+function start(hot){ Object.assign(saved, hot?.saved); show(); }
+window.claude?.hot?.snapshot?.(() => ({saved}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
