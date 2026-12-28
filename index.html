@@ -40,7 +40,25 @@ footer{margin-top:56px;border-top:2px solid var(--line);padding:18px 0 30px;colo
 
   <h2 id="services">What We Offer</h2>
   <div class="cards">
-    <div class="card"><h3>Private Tutoring</h3><p>One-on-one help in all subjects, planned around what your child needs.</p></div>
+    <div class="card"><h3>Private Tutoring</h3><p>One-on-one help in all subjects, planned around what your child needs.</p>
+    <!-- Google Calendar Appointment Scheduling begin -->
+      <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet">
+      <script src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+      <script>
+      (function() {
+        var target = document.currentScript;
+        window.addEventListener('load', function() {
+          calendar.schedulingButton.load({
+            url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kKuwBz7SJWjf48jtMKXjrLRCAq1B1wb0Cc1f5EwwXVumFBFMl1jwv-sWdC7fWZRjky0subXj-?gv=true',
+            color: '#009688',
+            label: "Book Now",
+            target,
+          });
+        });
+      })();
+      </script>
+    <!-- end Google Calendar Appointment Scheduling -->
+    </div>
     <div class="card"><h3>Enrichment Activities</h3><p>Integrating hands-on STEM activities across disciplines to target specific areas for growth.</p></div> 
     <div class="card"><h3>Group Projects</h3><p>Group engineering and design projects centered around team-based problem solving.</p></div>
     <div class="card"><h3>Library Programs</h3><p>Customizable after-school STEM programs available to libraries.</p><a class="btn" href="code-lab.html">Try Code Lab</a></div>
